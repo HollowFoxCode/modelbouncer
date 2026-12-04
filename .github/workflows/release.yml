@@ -1,0 +1,48 @@
+name: release
+# Builds double-click apps for people who don't have Python and never use a terminal.
+# Trigger by pushing a tag like v0.2.0. Outputs (attached to the GitHub Release):
+#   Windows: Model-Bouncer-Windows.exe   (window app; drag files onto it)   + modelbouncer-cli-windows.exe
+#   macOS:   Model-Bouncer-macOS.zip     (contains Model Bouncer.app)           + modelbouncer-cli-macos
+#   Linux:   Model-Bouncer-Linux         (window app)                       + modelbouncer-cli-linux
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      matrix:
+        # ubuntu-22.04 so the Linux app also runs on older Mint/Ubuntu (built against an older system library)
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests
+      - run: pip install pyinstaller==6.*
+      - name: Build window app
+        shell: bash
+        run: |
+          SEP=":"; [ "$RUNNER_OS" = "Windows" ] && SEP=";"
+          pyinstaller --noconfirm --windowed --onefile --name "Model Bouncer" --paths . --collect-submodules modelbouncer \
+            --add-data "modelbouncer/rules${SEP}modelbouncer/rules" launchers/gui_entry.py
+          pyinstaller --noconfirm --onefile --name modelbouncer-cli --paths . --collect-submodules modelbouncer \
+            --add-data "modelbouncer/rules${SEP}modelbouncer/rules" launchers/entry.py
+      - name: Package
+        shell: bash
+        run: |
+          mkdir out
+          case "$RUNNER_OS" in
+            Windows) cp "dist/Model Bouncer.exe" out/Model-Bouncer-Windows.exe; cp dist/modelbouncer-cli.exe out/modelbouncer-cli-windows.exe ;;
+            macOS)   ditto -c -k --keepParent "dist/Model Bouncer.app" out/Model-Bouncer-macOS.zip; cp dist/modelbouncer-cli out/modelbouncer-cli-macos ;;
+            Linux)   cp "dist/Model Bouncer" out/Model-Bouncer-Linux; cp dist/modelbouncer-cli out/modelbouncer-cli-linux ;;
+          esac
+          cd out && for f in *; do (sha256sum "$f" 2>/dev/null || shasum -a 256 "$f") >> SHA256SUMS-$RUNNER_OS.txt; done
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+          # tags with a dash (v0.2.0-beta.1) are marked "Pre-release" until Windows/Mac are confirmed working
+          prerelease: ${{ contains(github.ref_name, '-') }}

@@ -1,0 +1,14 @@
+{
+  "files": {
+    "gguf.json": "fb9cc71d078aa3524454aacec0a5a3dc9da202e4ad8fafbcb1fd291463e55b92",
+    "pickle.json": "27d0d71eed6acaef0ad260df7a06791431be31703dfe2ad2ae055e20641c8fc2",
+    "safe_templates.json": "48b3860b21922645a043e244dbfd14885f0e2925aa4f249db16b672c79abc9d3",
+    "software.json": "110d5a33b8c6b20ce88a455ef88ad4c9f279fee468b7e06ad3686f61d627dafa",
+    "system.json": "7687fa8be1a1f1fca16cab1a3a9b397472c852c8f9edcbbf9e3e05dacbc40e17",
+    "templates.json": "00f188a9d064b76f9fc5be4dc2baa3e55ca07fd637e79bc6db87bda19f4b4c99",
+    "text_patterns.json": "ea5ff9caf845001313fe3bc58f33fb5e521cc8231a62621fd9db865823a0a2fa",
+    "threats.json": "dfbebb92a6694aa22e23a50c1616b2545e0b77ccf49b8c20f40b2e54c91d6287"
+  },
+  "min_tool_version": "0.2.0",
+  "rules_version": 20261203
+}

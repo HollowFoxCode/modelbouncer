@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modelbouncer"
+dynamic = ["version"]
+description = "Client-side security checks for people who run AI models locally: malicious model files, poisoned chat templates, exposed AI servers, risky MCP tools and more."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = []            # zero runtime dependencies on purpose: a security tool should not widen your supply chain
+keywords = ["ai", "security", "llm", "gguf", "pickle", "ollama", "llama.cpp", "malware", "mcp", "prompt-injection"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+  "Environment :: Console",
+]
+
+[project.optional-dependencies]
+deep = ["numpy"]              # 'modelbouncer scan --deep' (weight-block payload check)
+signing = ["cryptography"]    # verify signed rule updates
+
+[project.scripts]
+modelbouncer = "modelbouncer.cli:main"
+
+[project.gui-scripts]
+"Model Bouncer" = "modelbouncer.gui:main"   # on Windows pip makes a launcher with no terminal window
+
+[tool.setuptools]
+packages = ["modelbouncer", "modelbouncer.scanners", "modelbouncer.audit"]
+
+[tool.setuptools.package-data]
+modelbouncer = ["rules/*.json"]
+
+[tool.setuptools.dynamic]
+version = { attr = "modelbouncer.__version__" }

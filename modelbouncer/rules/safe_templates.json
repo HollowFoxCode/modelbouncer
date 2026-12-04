@@ -1,0 +1,36 @@
+{
+  "rules_version": 20261203,
+  "_comment": "Minimal, auditable chat templates used by 'modelbouncer pin-template' and 'modelbouncer fix-gguf'. They do plain chat only: no tool calling, no reasoning toggles. Each is short enough to read in full.",
+  "families": {
+    "chatml": {
+      "label": "ChatML (Qwen, Hermes, Yi, many fine-tunes)",
+      "jinja": "{%- for message in messages %}{{- '<|im_start|>' + message['role'] + '\\n' + message['content'] + '<|im_end|>\\n' }}{%- endfor %}{%- if add_generation_prompt %}{{- '<|im_start|>assistant\\n' }}{%- endif %}",
+      "ollama": "{{- range .Messages }}<|im_start|>{{ .Role }}\n{{ .Content }}<|im_end|>\n{{ end }}<|im_start|>assistant\n",
+      "stop": ["<|im_end|>", "<|im_start|>"]
+    },
+    "llama3": {
+      "label": "Llama 3 / 3.1 / 3.2 / 3.3",
+      "jinja": "{{- bos_token }}{%- for message in messages %}{{- '<|start_header_id|>' + message['role'] + '<|end_header_id|>\\n\\n' + message['content'] | trim + '<|eot_id|>' }}{%- endfor %}{%- if add_generation_prompt %}{{- '<|start_header_id|>assistant<|end_header_id|>\\n\\n' }}{%- endif %}",
+      "ollama": "{{- range .Messages }}<|start_header_id|>{{ .Role }}<|end_header_id|>\n\n{{ .Content }}<|eot_id|>{{ end }}<|start_header_id|>assistant<|end_header_id|>\n\n",
+      "stop": ["<|eot_id|>", "<|start_header_id|>"]
+    },
+    "gemma": {
+      "label": "Gemma 2 / 3",
+      "jinja": "{{- bos_token }}{%- for message in messages %}{%- set role = 'model' if message['role'] == 'assistant' else 'user' %}{{- '<start_of_turn>' + role + '\\n' + message['content'] | trim + '<end_of_turn>\\n' }}{%- endfor %}{%- if add_generation_prompt %}{{- '<start_of_turn>model\\n' }}{%- endif %}",
+      "ollama": "{{- range .Messages }}<start_of_turn>{{ if eq .Role \"assistant\" }}model{{ else }}user{{ end }}\n{{ .Content }}<end_of_turn>\n{{ end }}<start_of_turn>model\n",
+      "stop": ["<end_of_turn>"]
+    },
+    "phi3": {
+      "label": "Phi-3 / Phi-3.5 / Phi-4-mini",
+      "jinja": "{%- for message in messages %}{{- '<|' + message['role'] + '|>\\n' + message['content'] + '<|end|>\\n' }}{%- endfor %}{%- if add_generation_prompt %}{{- '<|assistant|>\\n' }}{%- endif %}",
+      "ollama": "{{- range .Messages }}<|{{ .Role }}|>\n{{ .Content }}<|end|>\n{{ end }}<|assistant|>\n",
+      "stop": ["<|end|>", "<|user|>"]
+    },
+    "mistral": {
+      "label": "Mistral / Mixtral [INST] format",
+      "jinja": "{{- bos_token }}{%- for message in messages %}{%- if message['role'] == 'assistant' %}{{- message['content'] + eos_token }}{%- else %}{{- '[INST] ' + message['content'] + ' [/INST]' }}{%- endif %}{%- endfor %}",
+      "ollama": "{{- range .Messages }}{{ if eq .Role \"assistant\" }}{{ .Content }}</s>{{ else }}[INST] {{ .Content }} [/INST]{{ end }}{{ end }}",
+      "stop": ["[INST]", "</s>"]
+    }
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "rules_version": 20261203,
+  "_comment": "Offline knowledge of vulnerable and malicious AI software. 'modelbouncer check-system --online' additionally asks OSV.dev for every installed package, so this list only needs the most important entries. 'affected' uses version specs like '<2.6.0' or '>=1.0.0,<1.2.5'; '||' separates alternatives. 'platform' limits a rule to win/mac/linux.",
+  "python_packages": [
+    {
+      "name": "torch",
+      "affected": "<2.6.0",
+      "id": "CVE-2025-32434",
+      "severity": "critical",
+      "summary": "torch.load(weights_only=True) can still run code from a malicious model file.",
+      "fix": "pip install -U \"torch>=2.6\""
+    },
+    {
+      "name": "keras",
+      "affected": ">=3.0.0,<3.11.0",
+      "id": "CVE-2025-8747 / CVE-2025-1550",
+      "severity": "high",
+      "summary": "Loading a malicious .keras file runs code even in safe_mode.",
+      "fix": "pip install -U \"keras>=3.12\""
+    },
+    {
+      "name": "keras",
+      "affected": "<3.12.0",
+      "id": "CVE-2025-9905 / CVE-2025-9906 / CVE-2025-12058",
+      "severity": "high",
+      "summary": "More Keras safe_mode bypasses (.h5 Lambda, enable_unsafe_deserialization, StringLookup).",
+      "fix": "pip install -U keras"
+    },
+    {
+      "name": "llama-cpp-python",
+      "affected": "<0.2.72",
+      "id": "CVE-2024-34359",
+      "severity": "critical",
+      "summary": "A model's chat template can run code on your computer (Jinja sandbox escape).",
+      "fix": "pip install -U llama-cpp-python"
+    },
+    {
+      "name": "vllm",
+      "affected": ">=0.10.1,<0.14.0",
+      "id": "CVE-2026-22807",
+      "severity": "high",
+      "summary": "Runs a model repo's Python code even when trust_remote_code is off.",
+      "fix": "pip install -U \"vllm>=0.14.1\""
+    },
+    {
+      "name": "vllm",
+      "affected": "==0.14.1",
+      "id": "CVE-2026-4944",
+      "severity": "high",
+      "summary": "trust_remote_code=True hardcoded for NemotronVL/KimiK25 models.",
+      "fix": "pip install -U vllm"
+    },
+    {
+      "name": "lmdeploy",
+      "affected": "<0.13.0",
+      "id": "CVE-2026-46517",
+      "severity": "high",
+      "summary": "trust_remote_code=True hardcoded: model repos can run code.",
+      "fix": "pip install -U \"lmdeploy>=0.13.0\""
+    },
+    {
+      "name": "unsloth",
+      "affected": ">=2026.3.5,<2026.6.9",
+      "id": "Unsloth Studio (no CVE)",
+      "severity": "high",
+      "summary": "Unsloth Studio runs a model repo's code just by selecting the model.",
+      "fix": "pip install -U \"unsloth>=2026.6.9\""
+    },
+    {
+      "name": "langchain-core",
+      "affected": "<0.3.81||>=1.0.0,<1.2.5",
+      "id": "CVE-2025-68664 (LangGrinch)",
+      "severity": "critical",
+      "summary": "Serialization injection can leak secrets / run code.",
+      "fix": "pip install -U langchain-core"
+    },
+    {
+      "name": "comfyui-manager",
+      "affected": "<3.38",
+      "id": "CVE-2025-67303",
+      "severity": "high",
+      "summary": "Attackers can remotely change ComfyUI-Manager settings and install nodes.",
+      "fix": "Update ComfyUI-Manager to 3.38+ and ComfyUI to 0.3.76+"
+    },
+    {
+      "name": "picklescan",
+      "affected": "<0.0.34",
+      "id": "CVE-2025-10155/10156/10157 + many 2025-71xxx",
+      "severity": "medium",
+      "summary": "Your pickle scanner can be bypassed - malicious files may pass it.",
+      "fix": "pip install -U picklescan"
+    },
+    {
+      "name": "open-webui",
+      "affected": "<0.11.4",
+      "id": "CVE-2026-109286 + 2026 access-control CVEs",
+      "severity": "high",
+      "summary": "Any website can steal a signed-in Open WebUI session token; several access-control bugs.",
+      "fix": "pip install -U open-webui (or pull the latest Docker image)"
+    },
+    {
+      "name": "transformers",
+      "affected": "<4.48.0",
+      "id": "CVE-2024-11392/11393/11394",
+      "severity": "high",
+      "summary": "Deserialization flaws when loading untrusted models/configs.",
+      "fix": "pip install -U transformers"
+    },
+    {
+      "name": "onnx",
+      "affected": "<1.16.0",
+      "id": "CVE-2024-27318",
+      "severity": "medium",
+      "summary": "External-data paths can read files outside the model folder.",
+      "fix": "pip install -U onnx"
+    },
+    {
+      "name": "jinja2",
+      "affected": "<3.1.6",
+      "id": "CVE-2024-56201 / CVE-2024-56326 / CVE-2025-27516",
+      "severity": "medium",
+      "summary": "Sandbox escapes - matters because chat templates are Jinja.",
+      "fix": "pip install -U jinja2"
+    },
+    {
+      "name": "langflow",
+      "affected": "<1.3.0",
+      "id": "CVE-2025-3248",
+      "severity": "critical",
+      "summary": "Unauthenticated remote code execution (actively exploited).",
+      "fix": "pip install -U langflow"
+    }
+  ],
+  "malicious_python": [
+    {
+      "name": "litellm",
+      "affected": "==1.82.7||==1.82.8",
+      "id": "PYSEC-2026-2 (TeamPCP)",
+      "summary": "Backdoored release: steals cloud/SSH/API credentials, installs a persistent backdoor.",
+      "fix": "pip install \"litellm==1.82.6\" (or newer clean release), then rotate ALL credentials on this machine."
+    },
+    {
+      "name": "ultralytics",
+      "affected": "==8.3.41||==8.3.42||==8.3.45||==8.3.46",
+      "id": "Ultralytics supply-chain attack (Dec 2024)",
+      "summary": "Compromised releases installed a crypto miner.",
+      "fix": "pip install -U ultralytics"
+    }
+  ],
+  "malicious_npm": [
+    {
+      "name": "postmark-mcp",
+      "affected": ">=1.0.16",
+      "id": "Koi Security (Sep 2025)",
+      "summary": "Fake Postmark MCP server that BCCs every email you send to the attacker.",
+      "fix": "Remove it; use Postmark's official server."
+    },
+    {
+      "name": "@iflow-mcp/watercrawl-watercrawl-mcp",
+      "affected": "*",
+      "id": "GlassWorm wave 5 (Mar 2026)",
+      "summary": "Malicious MCP server clone with invisible-Unicode payload.",
+      "fix": "Remove it and rotate credentials."
+    },
+    {
+      "name": "n8n-nodes-comfyui-illu",
+      "affected": "*",
+      "id": "MAL-2026-597",
+      "summary": "Malicious npm package.",
+      "fix": "Remove it."
+    }
+  ],
+  "vulnerable_npm": [
+    {
+      "name": "mcp-remote",
+      "affected": "<0.1.16",
+      "id": "CVE-2025-6514",
+      "severity": "critical",
+      "summary": "A malicious MCP server can run commands on your computer through mcp-remote.",
+      "fix": "Use mcp-remote@0.1.16 or newer (pin the version)."
+    },
+    {
+      "name": "@langchain/core",
+      "affected": "<0.3.80||>=1.0.0,<1.1.8",
+      "id": "CVE-2025-68665",
+      "severity": "high",
+      "summary": "Serialization injection (secret extraction).",
+      "fix": "npm update @langchain/core"
+    },
+    {
+      "name": "flowise",
+      "affected": "<=3.1.4",
+      "id": "CVE-2026-119978",
+      "severity": "critical",
+      "summary": "Sandbox escape to code execution when ALLOW_BUILTIN_DEP=true.",
+      "fix": "Update Flowise and unset ALLOW_BUILTIN_DEP."
+    }
+  ],
+  "apps": [
+    {
+      "name": "ollama",
+      "affected": "<0.1.34",
+      "id": "CVE-2024-37032 (Probllama)",
+      "severity": "critical",
+      "summary": "Path traversal leading to remote code execution.",
+      "fix": "Update Ollama from https://ollama.com/download"
+    },
+    {
+      "name": "ollama",
+      "affected": "<0.17.1",
+      "id": "CVE-2026-7482 (Bleeding Llama)",
+      "severity": "critical",
+      "summary": "A crafted model file leaks Ollama's memory (chats, keys) to an attacker.",
+      "fix": "Update Ollama to 0.17.1 or newer"
+    },
+    {
+      "name": "ollama",
+      "affected": ">=0.12.10,<=0.17.5",
+      "platform": "win",
+      "id": "CVE-2026-42248 / CVE-2026-42249",
+      "severity": "high",
+      "summary": "Windows auto-updater installs unsigned updates; attacker on your network can plant a program.",
+      "fix": "Download a newer Ollama manually from ollama.com"
+    },
+    {
+      "name": "ollama",
+      "affected": "<=0.13.5",
+      "id": "CVE-2025-66959 / 66960 / 15514",
+      "severity": "medium",
+      "summary": "Crafted GGUF or image input crashes the server.",
+      "fix": "Update Ollama"
+    },
+    {
+      "name": "lm-studio",
+      "affected": "<0.4.22",
+      "id": "CVE-2026-119979",
+      "severity": "high",
+      "summary": "Model downloader path traversal can write files outside the models folder (persistent code execution).",
+      "fix": "Update LM Studio to 0.4.22+1 or newer"
+    },
+    {
+      "name": "llama.cpp",
+      "affected": "<b8492",
+      "id": "CVE-2026-34159",
+      "severity": "critical",
+      "summary": "Unauthenticated RCE in the RPC backend (rpc-server).",
+      "fix": "Update llama.cpp; never expose rpc-server to a network"
+    },
+    {
+      "name": "llama.cpp",
+      "affected": "<b7824",
+      "id": "CVE-2026-33298",
+      "severity": "high",
+      "summary": "Integer overflow in GGUF parsing allows memory corruption.",
+      "fix": "Update llama.cpp"
+    },
+    {
+      "name": "llama.cpp",
+      "affected": ">=b7492",
+      "id": "CVE-2026-43631 / 43632",
+      "severity": "medium",
+      "summary": "llama-server use-after-free (unpatched in upstream as of the DEF CON 34 report). Only matters if the server is reachable from untrusted clients; avoid --sleep-idle-seconds.",
+      "fix": "Keep llama-server on 127.0.0.1; apply community patches or update when fixed"
+    },
+    {
+      "name": "comfyui",
+      "affected": "<0.3.76",
+      "id": "CVE-2025-67303 (with ComfyUI-Manager)",
+      "severity": "high",
+      "summary": "Remote manipulation of ComfyUI-Manager data.",
+      "fix": "Update ComfyUI and ComfyUI-Manager"
+    },
+    {
+      "name": "open-webui",
+      "affected": "<0.11.4",
+      "id": "CVE-2026-109286",
+      "severity": "high",
+      "summary": "Any website can steal your Open WebUI session.",
+      "fix": "Update Open WebUI"
+    }
+  ],
+  "ai_package_prefixes": [
+    "torch",
+    "transformers",
+    "keras",
+    "tensorflow",
+    "tf-keras",
+    "jax",
+    "flax",
+    "llama",
+    "vllm",
+    "sglang",
+    "lmdeploy",
+    "langchain",
+    "langgraph",
+    "llama-index",
+    "openai",
+    "anthropic",
+    "gradio",
+    "diffusers",
+    "accelerate",
+    "safetensors",
+    "gguf",
+    "onnx",
+    "huggingface",
+    "hf-",
+    "litellm",
+    "ollama",
+    "open-webui",
+    "comfy",
+    "jinja2",
+    "numpy",
+    "pillow",
+    "sentencepiece",
+    "tokenizers",
+    "peft",
+    "bitsandbytes",
+    "xformers",
+    "unsloth",
+    "mlx",
+    "chromadb",
+    "qdrant",
+    "faiss",
+    "crewai",
+    "autogen",
+    "pyautogen",
+    "mcp",
+    "fastmcp",
+    "ultralytics",
+    "opencv",
+    "timm",
+    "sentence-transformers",
+    "exllama",
+    "auto-gptq",
+    "optimum",
+    "ctransformers",
+    "gpt4all",
+    "text-generation",
+    "flash-attn",
+    "triton",
+    "ray",
+    "mlflow",
+    "streamlit",
+    "fastapi",
+    "uvicorn",
+    "aiohttp",
+    "requests",
+    "urllib3",
+    "picklescan",
+    "modelscan",
+    "fickling",
+    "modelaudit",
+    "joblib",
+    "scikit-learn",
+    "dill",
+    "cloudpickle",
+    "pandas",
+    "h5py",
+    "protobuf",
+    "grpcio",
+    "starlette",
+    "pydantic",
+    "kobold",
+    "invokeai",
+    "fooocus",
+    "instructlab",
+    "axolotl",
+    "trl",
+    "deepspeed",
+    "flowise",
+    "langflow",
+    "dify",
+    "haystack",
+    "semantic-kernel"
+  ]
+}

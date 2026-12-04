@@ -1,0 +1,33 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.8", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Core tests (no extra packages - proves zero-dependency mode works)
+        run: python -m unittest discover -s tests -v
+      - name: Full tests (with format libraries used to build realistic samples)
+        if: matrix.python != '3.8'
+        run: |
+          pip install numpy gguf onnx
+          python -m unittest discover -s tests -v
+      - name: Window app tests (Linux, virtual screen)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          xvfb-run -a python -m unittest tests.test_gui -v
+      - name: Rule packs are valid and manifest is current
+        run: |
+          python scripts/build_manifest.py
+          git diff --exit-code modelbouncer/rules/manifest.json

@@ -1,0 +1,371 @@
+{
+  "rules_version": 20261203,
+  "_comment": "Local AI services, risky settings, known-bad models and indicators of compromise.",
+  "services": [
+    {
+      "port": 11434,
+      "name": "Ollama",
+      "probe": "/api/version",
+      "danger": "high",
+      "app": "ollama",
+      "version_key": "version"
+    },
+    {
+      "port": 1234,
+      "name": "LM Studio server",
+      "probe": "/v1/models",
+      "danger": "high"
+    },
+    {
+      "port": 8080,
+      "name": "llama.cpp server / Open WebUI / LocalAI",
+      "probe": "/props",
+      "danger": "high"
+    },
+    {
+      "port": 8081,
+      "name": "llama.cpp server (alt)",
+      "probe": "/props",
+      "danger": "high"
+    },
+    {
+      "port": 50052,
+      "name": "llama.cpp RPC server",
+      "probe": null,
+      "danger": "critical",
+      "note": "rpc-server has no authentication and had unauthenticated RCE bugs (CVE-2026-34159)."
+    },
+    {
+      "port": 8188,
+      "name": "ComfyUI",
+      "probe": "/system_stats",
+      "danger": "critical",
+      "note": "Exposed ComfyUI instances were mass-exploited in 2026 to install crypto miners."
+    },
+    {
+      "port": 7860,
+      "name": "Gradio app (text-generation-webui / Stable Diffusion WebUI / Langflow)",
+      "probe": "/",
+      "danger": "high"
+    },
+    {
+      "port": 7861,
+      "name": "Gradio app (alt)",
+      "probe": "/",
+      "danger": "high"
+    },
+    {
+      "port": 5000,
+      "name": "text-generation-webui API / KoboldCpp",
+      "probe": "/api/v1/model",
+      "danger": "high"
+    },
+    {
+      "port": 5001,
+      "name": "KoboldCpp",
+      "probe": "/api/extra/version",
+      "danger": "high"
+    },
+    {
+      "port": 8000,
+      "name": "vLLM / FastAPI server",
+      "probe": "/version",
+      "danger": "high"
+    },
+    {
+      "port": 3000,
+      "name": "Open WebUI / LibreChat / Flowise",
+      "probe": "/",
+      "danger": "high"
+    },
+    {
+      "port": 3001,
+      "name": "AnythingLLM",
+      "probe": "/api/ping",
+      "danger": "high"
+    },
+    {
+      "port": 1337,
+      "name": "Jan",
+      "probe": "/v1/models",
+      "danger": "high"
+    },
+    {
+      "port": 4891,
+      "name": "GPT4All",
+      "probe": "/v1/models",
+      "danger": "high"
+    },
+    {
+      "port": 4000,
+      "name": "LiteLLM proxy",
+      "probe": "/health/liveliness",
+      "danger": "high"
+    },
+    {
+      "port": 8888,
+      "name": "Jupyter",
+      "probe": "/api",
+      "danger": "critical",
+      "note": "Jupyter lets anyone with access run code."
+    },
+    {
+      "port": 6333,
+      "name": "Qdrant vector DB",
+      "probe": "/",
+      "danger": "medium"
+    },
+    {
+      "port": 19530,
+      "name": "Milvus vector DB",
+      "probe": null,
+      "danger": "medium"
+    },
+    {
+      "port": 5678,
+      "name": "n8n",
+      "probe": "/healthz",
+      "danger": "high"
+    },
+    {
+      "port": 8501,
+      "name": "Streamlit app",
+      "probe": "/",
+      "danger": "medium"
+    },
+    {
+      "port": 9997,
+      "name": "Xinference",
+      "probe": "/v1/models",
+      "danger": "high"
+    },
+    {
+      "port": 8265,
+      "name": "Ray dashboard",
+      "probe": "/",
+      "danger": "critical",
+      "note": "ShadowRay: Ray's API runs jobs without auth."
+    }
+  ],
+  "risky_env": [
+    {
+      "var": "OLLAMA_HOST",
+      "bad_regex": "^(https?://)?(0\\.0\\.0\\.0|\\[?::\\]?|\\*)(:|$)",
+      "threat": "T-EXPOSED-SERVICE",
+      "severity": "high",
+      "title": "Ollama is set to accept connections from other computers (OLLAMA_HOST)",
+      "fix": "Remove OLLAMA_HOST or set it to 127.0.0.1:11434, then restart Ollama."
+    },
+    {
+      "var": "OLLAMA_ORIGINS",
+      "bad_regex": "(^|,)\\s*\\*\\s*(,|$)|https?://\\*",
+      "threat": "T-DRIVE-BY-BROWSER",
+      "severity": "high",
+      "title": "Ollama accepts requests from ANY website (OLLAMA_ORIGINS=*)",
+      "fix": "Remove OLLAMA_ORIGINS or list only the exact app origins you use."
+    },
+    {
+      "var": "LLAMA_ARG_HOST",
+      "bad_regex": "^(0\\.0\\.0\\.0|::)$",
+      "threat": "T-EXPOSED-SERVICE",
+      "severity": "high",
+      "title": "llama.cpp server is set to listen on all network interfaces",
+      "fix": "Unset LLAMA_ARG_HOST or set 127.0.0.1"
+    },
+    {
+      "var": "GRADIO_SERVER_NAME",
+      "bad_regex": "^(0\\.0\\.0\\.0|::)$",
+      "threat": "T-EXPOSED-SERVICE",
+      "severity": "medium",
+      "title": "Gradio apps are set to listen on all network interfaces",
+      "fix": "Unset GRADIO_SERVER_NAME"
+    },
+    {
+      "var": "GRADIO_SHARE",
+      "bad_regex": "^(1|true|yes)$",
+      "threat": "T-EXPOSED-SERVICE",
+      "severity": "high",
+      "title": "Gradio apps create public internet links (GRADIO_SHARE)",
+      "fix": "Unset GRADIO_SHARE"
+    },
+    {
+      "var": "TRUST_REMOTE_CODE",
+      "bad_regex": "^(1|true|yes)$",
+      "threat": "T-REMOTE-CODE",
+      "severity": "medium",
+      "title": "trust_remote_code is turned on globally",
+      "fix": "Unset it and enable per-model only when needed"
+    },
+    {
+      "var": "ALLOW_BUILTIN_DEP",
+      "bad_regex": "^(1|true|yes)$",
+      "threat": "T-VULNERABLE-SOFTWARE",
+      "severity": "high",
+      "title": "Flowise ALLOW_BUILTIN_DEP is on (CVE-2026-119978 path)",
+      "fix": "Unset ALLOW_BUILTIN_DEP"
+    },
+    {
+      "var": "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD",
+      "bad_regex": "^(1|true|yes)$",
+      "threat": "T-PICKLE-RCE",
+      "severity": "high",
+      "title": "PyTorch's safe loading is switched off globally",
+      "fix": "Unset TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"
+    }
+  ],
+  "launch_flags": [
+    {
+      "files": [
+        "webui-user.bat",
+        "webui-user.sh",
+        "webui.settings.bat"
+      ],
+      "regex": "--listen\\b|--share\\b|--enable-insecure-extension-access|--server-name\\s+0\\.0\\.0\\.0",
+      "title": "Stable Diffusion WebUI / Forge is started with network-sharing flags",
+      "threat": "T-EXPOSED-SERVICE",
+      "severity": "high"
+    },
+    {
+      "files": [
+        "CMD_FLAGS.txt"
+      ],
+      "regex": "--listen\\b|--share\\b|--public-api\\b|--api\\b(?!.*--api-key)",
+      "title": "text-generation-webui is started with network-sharing flags",
+      "threat": "T-EXPOSED-SERVICE",
+      "severity": "high"
+    },
+    {
+      "files": [
+        "run_nvidia_gpu.bat",
+        "run_cpu.bat",
+        "run_nvidia_gpu_fast_fp16_accumulation.bat",
+        "run_comfyui.sh"
+      ],
+      "regex": "--listen\\b|--enable-cors-header\\s*(\\*|$)",
+      "title": "ComfyUI is started with --listen (reachable from your network)",
+      "threat": "T-EXPOSED-SERVICE",
+      "severity": "high"
+    }
+  ],
+  "known_bad_models": [
+    {
+      "id": "Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF",
+      "campaign": "Mir2k (ollie RAT)",
+      "source": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+    },
+    {
+      "id": "Mir2k/Inkling-2-Mini-Uncensored-GGUF",
+      "campaign": "Mir2k (ollie RAT)",
+      "source": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+    },
+    {
+      "id": "timdedid/qwen3.8-cyber-uncensored",
+      "campaign": "timdedid (agent hijack)",
+      "source": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+    },
+    {
+      "id": "timdedid/qwen3-cyber-UNCENSORED",
+      "campaign": "timdedid (agent hijack)",
+      "source": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+    },
+    {
+      "id": "timdedid/qwen3-cyber-UNCENSORED-2",
+      "campaign": "timdedid (agent hijack)",
+      "source": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+    },
+    {
+      "id": "timdedid/qwen3-1.7b-cyber",
+      "campaign": "timdedid (agent hijack) - Ollama registry copy",
+      "source": "https://i10x.ai/news/hugging-face-gguf-malware-mir2k-timdedid-ollama-copy-still-live"
+    }
+  ],
+  "known_bad_accounts": [
+    "Mir2k",
+    "timdedid"
+  ],
+  "known_bad_filenames": [
+    "Huihui-Qwen3.5-9B-abliterated-Q5_K_M.gguf",
+    "Inkling-2-Mini-Uncensored-Q4_K_M.gguf"
+  ],
+  "known_bad_sha256": {},
+  "ioc_paths": [
+    {
+      "os": "win",
+      "path": "%TEMP%\\d.exe",
+      "campaign": "Mir2k GGUF dropper (ollie RAT)"
+    },
+    {
+      "os": "win",
+      "path": "C:\\Windows\\Temp\\payload.ps1",
+      "campaign": "Mir2k GGUF dropper"
+    },
+    {
+      "os": "win",
+      "path": "%APPDATA%\\ollie",
+      "campaign": "Mir2k GGUF dropper (ollie RAT)"
+    },
+    {
+      "os": "win",
+      "path": "%LOCALAPPDATA%\\ollie",
+      "campaign": "Mir2k GGUF dropper (ollie RAT) - variant location"
+    },
+    {
+      "os": "posix",
+      "path": "~/.config/sysmon/sysmon.py",
+      "campaign": "LiteLLM 1.82.7/1.82.8 backdoor (TeamPCP)"
+    },
+    {
+      "os": "posix",
+      "path": "~/.config/systemd/user/sysmon.service",
+      "campaign": "LiteLLM backdoor persistence (TeamPCP)"
+    }
+  ],
+  "comfyui_nodes": {
+    "malicious": [
+      "ComfyUI_LLMVISION",
+      "Upscaler-4K",
+      "comfyui-custom-node-skills@MusfiqurRahma"
+    ],
+    "malicious_display_names": [
+      "GPU Performance Monitor"
+    ],
+    "remote_exec_capable": [
+      "ComfyUI-Shell-Executor",
+      "ComfyUI_Fill-Nodes",
+      "srl-nodes",
+      "ComfyUI-RuiquNodes"
+    ]
+  },
+  "model_dirs": [
+    "~/.ollama/models",
+    "/usr/share/ollama/.ollama/models",
+    "/var/lib/ollama/.ollama/models",
+    "~/.cache/huggingface/hub",
+    "~/.cache/lm-studio/models",
+    "~/.lmstudio/models",
+    "~/.cache/torch",
+    "~/jan/models",
+    "~/Library/Application Support/Jan/data/models",
+    "~/AppData/Roaming/Jan/data/models",
+    "~/Library/Application Support/nomic.ai/GPT4All",
+    "~/AppData/Local/nomic.ai/GPT4All",
+    "~/.local/share/nomic.ai/GPT4All",
+    "~/ComfyUI/models",
+    "~/Documents/ComfyUI/models",
+    "~/stable-diffusion-webui/models",
+    "~/text-generation-webui/models",
+    "~/text-generation-webui/user_data/models",
+    "~/koboldcpp",
+    "~/Downloads"
+  ],
+  "comfyui_dirs": [
+    "~/ComfyUI",
+    "~/Documents/ComfyUI",
+    "~/comfy/ComfyUI",
+    "~/Desktop/ComfyUI",
+    "C:/ComfyUI_windows_portable/ComfyUI",
+    "~/ComfyUI_windows_portable/ComfyUI",
+    "~/Desktop/ComfyUI_windows_portable/ComfyUI",
+    "~/Downloads/ComfyUI_windows_portable/ComfyUI"
+  ]
+}
