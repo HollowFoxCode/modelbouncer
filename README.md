@@ -212,6 +212,30 @@ All threat knowledge lives in JSON rule packs in `modelbouncer/rules/` - no code
 malicious model, vulnerable version, IOC, port or pattern. See [docs/MAINTAINING.md](docs/MAINTAINING.md)
 and the full coverage map in [docs/THREAT-COVERAGE.md](docs/THREAT-COVERAGE.md).
 
+## Thanks
+
+Model Bouncer stands on the work of people who made local AI safer and easier to learn.
+They're listed with gratitude only; none of them are affiliated with or endorse this project.
+
+**Research that shaped our detections**
+- **[Malspark](https://malspark.com) and Düzgün (@Root0ne)** - their November 2026 scan of
+  every public Hugging Face model uncovered the Mir2k / timdedid GGUF malware. Our hidden-payload and
+  poisoned-template "dropper" checks are built around what they found. See also their scanner, gguf-radar.
+- **Yannic Kilcher** - one of the first to show, on camera, how simply loading an AI model can run hidden code.
+- **JFrog, ReversingLabs, Protect AI, HiddenLayer and Pillar Security** - years of public research on malicious
+  models, pickle-scanner bypasses and chat-template attacks.
+
+**Where beginners learn local AI**
+
+If you're brand new, these channels are a great place to start. Then let Model Bouncer check what you download.
+- **NetworkChuck** - who taught a huge number of us to host AI ourselves. Model Bouncer checks the model before you
+  run it, so the only thing brewing on your machine is the coffee. ☕
+- **Tech With Tim**, **Matt Penny | Applied AI** and **Leon van Zyl** - clear, beginner-friendly Ollama tutorials.
+
+**Projects we rely on**
+- **llama.cpp / ggml** (the GGUF format), **Ollama**, **Hugging Face**, and **OSV.dev** (the open vulnerability
+  database behind our software checks).
+
 ## Support the project
 
 Model Bouncer is free and stays free. If it saved you from a bad download, you can
