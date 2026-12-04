@@ -1,6 +1,7 @@
 """Window-app tests. The plain-text helpers always run; the window tests need tkinter and a display
 (CI runs them under Xvfb on Linux)."""
 
+import gc
 import os
 import shutil
 import sys
@@ -53,6 +54,8 @@ class WindowApp(unittest.TestCase):
 
     def tearDown(self):
         self.app.destroy()
+        self.app = None
+        gc.collect()
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def pump(self, until, timeout=20):

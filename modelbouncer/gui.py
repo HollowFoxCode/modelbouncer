@@ -7,6 +7,7 @@ double-clicking the Model Bouncer program, or by dragging a model file onto it.
 from __future__ import annotations
 
 import os
+import gc
 import queue
 import re
 import subprocess
@@ -335,6 +336,7 @@ class App(tk.Tk):
                 self.q.put(("done", (done, result)))
             except Exception as exc:  # never leave the user staring at a spinner
                 self.q.put(("error", exc))
+        gc.collect()
         threading.Thread(target=runner, daemon=True).start()
 
     def _poll(self):
