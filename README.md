@@ -218,4 +218,10 @@ Model Bouncer is free and stays free. If it saved you from a bad download, you c
 [sponsor its development](https://github.com/sponsors/HollowFoxCode) - sponsorships pay for code-signing
 certificates (so Windows and Mac stop showing scary warnings) and for keeping the threat knowledge current.
 
-MIT licensed.
+## Licence
+
+Copyright (C) 2026 Phillip Burnett.
+
+Free and open source under the [GNU AGPL-3.0](LICENSE). Using Model Bouncer to check your own files - at home or at work - is free, forever.
+
+Building it into a closed-source product or service? See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).

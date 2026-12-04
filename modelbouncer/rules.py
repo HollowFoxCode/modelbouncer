@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Loads the threat-knowledge "rule packs".
 
 Every piece of threat knowledge (dangerous pickle imports, vulnerable versions,

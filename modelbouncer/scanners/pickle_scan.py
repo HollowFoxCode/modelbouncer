@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Static analysis of Python pickle streams.
 
 Pickle is the format behind .pkl, .pt, .pth, .bin, .ckpt, .joblib and many other

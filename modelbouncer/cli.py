@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Command line interface. Run with no arguments for the guided, beginner-friendly mode."""
 
 from __future__ import annotations

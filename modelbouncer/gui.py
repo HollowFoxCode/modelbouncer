@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Model Bouncer desktop app - buttons and file pickers, no typing required.
 
 Built on tkinter (part of Python), so it adds no dependencies. Start it by

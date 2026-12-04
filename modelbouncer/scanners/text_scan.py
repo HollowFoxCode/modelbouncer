@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Text analysis shared by every scanner: hidden Unicode, injected instructions,
 commands, exfiltration tricks and leaked secrets.
 

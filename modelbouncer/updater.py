@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """'modelbouncer update': fetch newer threat knowledge (rule packs only - never code).
 
 Safety rules for updates:

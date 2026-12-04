@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """GGUF model files (llama.cpp, Ollama, LM Studio, Jan, GPT4All, KoboldCpp...).
 
 The model weights themselves are just numbers. The dangers live around them:

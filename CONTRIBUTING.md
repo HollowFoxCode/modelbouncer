@@ -17,3 +17,9 @@ Rules for code:
 - Python 3.8+ compatible.
 
 Run tests: `python -m unittest discover -s tests`
+
+## Contributor License Agreement
+
+Model Bouncer is offered under the AGPL-3.0 and under commercial licences (that income keeps it free).
+Before your first pull request is merged, a bot will ask you to sign the [CLA](CLA.md) by posting one
+comment. You keep the copyright in your work. It takes ten seconds and is only needed once.

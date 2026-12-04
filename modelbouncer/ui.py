@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Terminal output written for people who have never used a security tool."""
 
 from __future__ import annotations

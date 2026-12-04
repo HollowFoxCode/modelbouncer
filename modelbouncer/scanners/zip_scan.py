@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Tolerant ZIP reader + scanners for ZIP-based model formats.
 
 PyTorch (.pt/.pth/.bin since 1.6), Keras 3 (.keras), NumPy (.npz) and many model

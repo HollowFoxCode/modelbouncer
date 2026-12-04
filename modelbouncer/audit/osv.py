@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Optional live lookup against OSV.dev (Google's open vulnerability database).
 
 Sends ONLY package names and version numbers. Covers known vulnerabilities and the

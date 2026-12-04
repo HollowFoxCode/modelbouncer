@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Guided mode: the default when someone just types 'modelbouncer'.
 
 Assumes the person has never heard of pickles, chat templates or open ports, and

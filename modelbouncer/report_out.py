@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Report writers: JSON, SARIF (for GitHub code scanning / CI), and a friendly HTML page."""
 
 from __future__ import annotations

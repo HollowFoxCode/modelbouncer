@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """'Check my computer': the AI-setup audit.
 
 Everything here is read-only. The only network traffic is to 127.0.0.1 (to ask

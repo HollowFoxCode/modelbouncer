@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Entry point used for the double-click executables built by .github/workflows/release.yml."""
 import sys
 

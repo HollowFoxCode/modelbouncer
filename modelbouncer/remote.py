@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Check a model BEFORE downloading it (Hugging Face or the Ollama registry).
 
 Only small pieces are fetched: the repo file list, config/tokenizer JSON, the

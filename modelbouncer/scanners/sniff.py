@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Identify what a file really is from its bytes (never trust the file extension)."""
 
 from __future__ import annotations

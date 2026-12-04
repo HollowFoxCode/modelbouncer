@@ -7,7 +7,7 @@ name = "modelbouncer"
 dynamic = ["version"]
 description = "Client-side security checks for people who run AI models locally: malicious model files, poisoned chat templates, exposed AI servers, risky MCP tools and more."
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "AGPL-3.0-only" }
 requires-python = ">=3.8"
 dependencies = []            # zero runtime dependencies on purpose: a security tool should not widen your supply chain
 keywords = ["ai", "security", "llm", "gguf", "pickle", "ollama", "llama.cpp", "malware", "mcp", "prompt-injection"]

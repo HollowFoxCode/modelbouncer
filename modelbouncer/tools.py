@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Fix-it tools: clean GGUF files, pin safe chat templates, strip hidden text, verify downloads."""
 
 from __future__ import annotations

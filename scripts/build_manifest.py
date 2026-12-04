@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Regenerate modelbouncer/rules/manifest.json after editing any rule pack.
 
     python scripts/build_manifest.py                 # write manifest.json

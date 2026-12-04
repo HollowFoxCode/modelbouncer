@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Entry point for scanning files and folders. Decides what each file really is
 (by its bytes, not its name) and sends it to the right scanner."""
 

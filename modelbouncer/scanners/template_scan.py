@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Phillip Burnett
 """Chat-template analysis.
 
 A chat template is a small Jinja program bundled with a model (inside GGUF files,
