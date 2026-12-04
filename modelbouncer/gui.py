@@ -66,15 +66,15 @@ class Scroll(tk.Frame):
         self.inner.bind("<Configure>", lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
         self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(self.win, width=e.width))
         for w in (self.canvas, self.inner):
-            w.bind("<Enter>", self._bind)
-            w.bind("<Leave>", self._unbind)
+            w.bind("<Enter>", self._wheel_on)
+            w.bind("<Leave>", self._wheel_off)
 
-    def _bind(self, _e=None):
+    def _wheel_on(self, _e=None):
         self.bind_all("<MouseWheel>", self._wheel)
         self.bind_all("<Button-4>", lambda e: self.canvas.yview_scroll(-3, "units"))
         self.bind_all("<Button-5>", lambda e: self.canvas.yview_scroll(3, "units"))
 
-    def _unbind(self, _e=None):
+    def _wheel_off(self, _e=None):
         self.unbind_all("<MouseWheel>")
         self.unbind_all("<Button-4>")
         self.unbind_all("<Button-5>")
@@ -100,6 +100,8 @@ class App(tk.Tk):
         self.last_report: Optional[Report] = None
         self.last_title = ""
         self.watching = False
+        self.watch_var = tk.BooleanVar(master=self, value=False)
+        self.online_var = tk.BooleanVar(master=self, value=False)
         self._poll_id = self.after(100, self._poll)
         self._header()
         self.body = tk.Frame(self, bg=BG)
@@ -226,7 +228,7 @@ class App(tk.Tk):
         c = self.card(inner)
         row = tk.Frame(c, bg=CARD)
         row.pack(fill="x", padx=16, pady=12)
-        self.watch_var = tk.BooleanVar(value=self.watching)
+        self.watch_var.set(self.watching)
         ttk.Checkbutton(row, text="Automatically check new files in my Downloads folder while Model Bouncer is open",
                         variable=self.watch_var, command=self.toggle_watch).pack(side="left")
 
@@ -598,7 +600,8 @@ class App(tk.Tk):
                  "ComfyUI plugins, and leftovers of known AI-related malware"]
         for it in items:
             self.para(c, "•  " + it, bg=CARD).pack(fill="x", padx=16, pady=2)
-        online = tk.BooleanVar(value=False)
+        online = self.online_var
+        online.set(False)
         ttk.Checkbutton(c, text="Also look up my installed AI software in the free OSV.dev database "
                                 "(sends only names and version numbers)", variable=online).pack(anchor="w", padx=16, pady=(12, 4))
         self.button(c, "Start the check", lambda: self.check_system(online.get())).pack(anchor="w", padx=16, pady=(8, 16))

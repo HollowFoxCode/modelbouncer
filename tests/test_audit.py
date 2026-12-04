@@ -81,6 +81,7 @@ def build_home(home):
     w("ComfyUI/custom_nodes/ComfyUI-Manager/pyproject.toml", 'name="comfyui-manager"\nversion = "3.30"\n')
     w("ComfyUI/run_comfyui.sh", "python main.py --listen 0.0.0.0\n")
     w(".config/sysmon/sysmon.py", "# leftover\n")
+    w("AppData/Roaming/ollie/readme.txt", "leftover\n")
     w(".claude/settings.json", json.dumps({"permissions": {"defaultMode": "bypassPermissions"}}))
     # Ollama store with a known-bad model whose GGUF has a poisoned template
     m = ".ollama/models/"
@@ -106,7 +107,7 @@ class AuditTest(unittest.TestCase):
             threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             env = dict(os.environ, HOME=home, USERPROFILE=home, OLLAMA_HOST="0.0.0.0:11434",
-                       OLLAMA_ORIGINS="*", PYTHONPATH=ROOT, MODELBOUNCER_HOME=os.path.join(home, ".modelbouncer"))
+                       OLLAMA_ORIGINS="*", PYTHONPATH=ROOT, APPDATA=os.path.join(home, "AppData", "Roaming"), MODELBOUNCER_HOME=os.path.join(home, ".modelbouncer"))
             env.pop("OLLAMA_MODELS", None)
             out = subprocess.run([sys.executable, "-m", "modelbouncer", "check-system", "-q", "--json", "-"],
                                  capture_output=True, text=True, env=env, cwd=ROOT, timeout=120)
